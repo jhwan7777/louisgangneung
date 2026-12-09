@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>루이스호텔 강릉역점 | KTX 강릉역 인근 호텔</title>
+<meta name="description" content="KTX 강릉역 인근 루이스호텔 강릉역점. 36개 객실, 숙박·대실 안내, 오시는 길, 예약 문의.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2328; --sub:#5b6470; --line:#e4e1da; --bg:#faf8f4; --card:#fff;
+    --navy:#1d2b3a; --gold:#b08d57; --todo:#fff3cd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;word-break:keep-all}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .todo{background:var(--todo);border-radius:3px;padding:0 4px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:"Noto Serif KR",serif;font-size:19px;letter-spacing:.02em;text-decoration:none}
+  .logo small{font-family:"Noto Sans KR";font-size:12px;color:var(--gold);margin-left:6px;letter-spacing:.08em}
+  nav a{text-decoration:none;font-size:14px;color:var(--sub);margin-left:18px}
+  nav a:hover{color:var(--ink)}
+  @media(max-width:720px){nav{display:none}}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,#1d2b3a 0%,#2f4357 60%,#4a5f73 100%);color:#fff;padding:96px 0 88px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border:1px solid rgba(176,141,87,.35);border-radius:50%}
+  .hero p.eyebrow{color:#d9c09a;font-size:13px;letter-spacing:.18em;margin-bottom:14px}
+  .hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(30px,5vw,48px);line-height:1.3;font-weight:600}
+  .hero p.lead{margin-top:16px;color:#d6dde4;max-width:520px}
+  .btns{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:4px;text-decoration:none;font-weight:500;font-size:15px}
+  .btn.primary{background:var(--gold);color:#fff}
+  .btn.ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:-36px;position:relative;z-index:2;border-radius:6px;overflow:hidden}
+  .facts div{background:var(--card);padding:20px;text-align:center}
+  .facts b{display:block;font-size:22px;color:var(--navy)}
+  .facts span{font-size:13px;color:var(--sub)}
+
+  section{padding:80px 0 0}
+  h2{font-family:"Noto Serif KR",serif;font-size:28px;font-weight:600;color:var(--navy)}
+  h2 + p.sub{color:var(--sub);margin-top:6px;margin-bottom:28px}
+
+  /* rooms */
+  .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .room{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .room .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#e9e3d8,#d8cfbf);display:flex;align-items:center;justify-content:center;color:#8a7d66;font-size:13px}
+  .room .bd{padding:16px 18px 20px}
+  .room h3{font-size:17px}
+  .room p{font-size:14px;color:var(--sub);margin-top:4px}
+
+  /* info table */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:15px}
+  th,td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{width:28%;background:#f3f0ea;font-weight:500;color:var(--navy)}
+  tr:last-child th,tr:last-child td{border-bottom:none}
+
+  .amen{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .amen span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:14px}
+
+  /* location */
+  .loc{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+  .map{background:linear-gradient(135deg,#e6ebef,#d4dce3);border-radius:6px;min-height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--sub);font-size:14px}
+  .loc ul{list-style:none}
+  .loc li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .loc li b{display:inline-block;width:76px;color:var(--navy);font-weight:500}
+  @media(max-width:720px){.loc{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+  /* booking */
+  .book{background:var(--navy);color:#fff;border-radius:8px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .book h2{color:#fff}
+  .book p{color:#c9d2db;margin-top:6px}
+  .book .tel{font-size:28px;font-weight:700;color:#e5cfa8;text-decoration:none;display:block;margin-bottom:10px}
+
+  /* company & notice */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px}
+  .box h3{font-size:18px;color:var(--navy);margin-bottom:10px}
+  .box p{font-size:15px;color:var(--sub)}
+  .notice{list-style:none;margin-top:6px}
+  .notice li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .notice li.empty{color:var(--sub);justify-content:center;border:none}
+
+  footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;font-size:13px;color:var(--sub)}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">루이스호텔 <small>강릉역점</small></a>
+    <nav>
+      <a href="#rooms">객실</a>
+      <a href="#info">이용안내</a>
+      <a href="#location">오시는 길</a>
+      <a href="#booking">예약</a>
+      <a href="#company">회사소개</a>
+      <a href="#notice">전자공고</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">LOUIS HOTEL · GANGNEUNG STATION</p>
+    <h1>KTX 강릉역에서 가까운<br>편안한 하룻밤</h1>
+    <p class="lead">강릉역 인근, 36개 객실을 갖춘 루이스호텔 강릉역점입니다. 기차에서 내려 가볍게 걸어와 쉬어 가세요.</p>
+    <div class="btns">
+      <a class="btn primary" href="#booking">예약 문의</a>
+      <a class="btn ghost" href="#location">오시는 길</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="facts">
+    <div><b>KTX 강릉역</b><span>도보 <span class="todo">○분</span></span></div>
+    <div><b>36실</b><span>객실 수</span></div>
+    <div><b>무료 주차</b><span class="todo">주차 대수 확인</span></div>
+  </div>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <h2>객실 안내</h2>
+    <p class="sub">모든 객실은 숙박과 대실로 이용하실 수 있습니다.</p>
+    <div class="rooms">
+      <div class="room">
+        <div class="ph">객실 사진</div>
+        <div class="bd"><h3><span class="todo">스탠다드</span></h3><p><span class="todo">침대 구성 · 기준 인원</span></p></div>
+      </div>
+      <div class="room">
+        <div class="ph">객실 사진</div>
+        <div class="bd"><h3><span class="todo">디럭스</span></h3><p><span class="todo">침대 구성 · 기준 인원</span></p></div>
+      </div>
+      <div class="room">
+        <div class="ph">객실 사진</div>
+        <div class="bd"><h3><span class="todo">트윈 / 패밀리</span></h3><p><span class="todo">침대 구성 · 기준 인원</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <h2>이용 안내</h2>
+    <p class="sub">요금은 요일과 시즌에 따라 달라질 수 있습니다.</p>
+    <table>
+      <tr><th>숙박</th><td>입실 <span class="todo">○○:00</span> 이후 · 퇴실 <span class="todo">○○:00</span></td></tr>
+      <tr><th>대실</th><td>최대 <span class="todo">○시간</span> · 이용 가능 시간 <span class="todo">○○:00~○○:00</span></td></tr>
+      <tr><th>요금</th><td><span class="todo">숙박 ○○,○○○원~ / 대실 ○○,○○○원~</span></td></tr>
+      <tr><th>프런트</th><td>24시간 운영</td></tr>
+      <tr><th>주차</th><td><span class="todo">무료 · ○대</span></td></tr>
+      <tr><th>유의사항</th><td>전 객실 금연 · 반려동물 동반 불가 <span class="todo">(정책 확인)</span></td></tr>
+    </table>
+    <div class="amen">
+      <span>무료 Wi-Fi</span><span>스마트 TV</span><span>에어컨·난방</span><span>냉장고</span><span>헤어드라이어</span><span>기본 어메니티</span>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <h2>오시는 길</h2>
+    <p class="sub">강원특별자치도 강릉시 옥가로50번길 11-1</p>
+    <div class="loc">
+      <div class="map">
+        지도 자리 (네이버·구글 지도 삽입)
+        <a class="btn primary" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%98%A5%EA%B0%80%EB%A1%9C50%EB%B2%88%EA%B8%B8%2011-1">네이버 지도에서 보기</a>
+      </div>
+      <ul>
+        <li><b>KTX</b>강릉역 하차 후 도보 <span class="todo">○분</span></li>
+        <li><b>버스</b><span class="todo">강릉시외·고속버스터미널에서 택시 ○분</span></li>
+        <li><b>자가용</b>내비게이션에 "루이스호텔 강릉역점" 또는 주소 입력</li>
+        <li><b>주변</b>월화거리, 강릉중앙시장, 경포해변, 안목해변 커피거리</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <div class="book">
+      <div>
+        <h2>예약 문의</h2>
+        <p>전화 또는 예약 앱으로 예약하실 수 있습니다.</p>
+      </div>
+      <div>
+        <a class="tel" href="tel:000-0000-0000"><span class="todo" style="color:#1f2328">033-000-0000</span></a>
+        <div class="btns" style="margin-top:0">
+          <a class="btn primary" href="#" target="_blank" rel="noopener">야놀자</a>
+          <a class="btn primary" href="#" target="_blank" rel="noopener">여기어때</a>
+          <a class="btn ghost" href="#" target="_blank" rel="noopener">네이버 예약</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="company">
+  <div class="wrap two">
+    <div class="box">
+      <h3>회사소개</h3>
+      <p>주식회사 그래안(GREAN)은 강릉에 본점을 둔 숙박·여행·부동산 전문 기업으로, 루이스호텔 강릉역점을 운영합니다. 강릉을 찾는 여행자에게 편안한 숙소와 좋은 여행 경험을 드리는 것을 목표로 합니다.</p>
+    </div>
+    <div class="box" id="notice">
+      <h3>전자공고</h3>
+      <ul class="notice">
+        <li class="empty">현재 게시된 공고가 없습니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>루이스호텔 강릉역점</b> · 강원특별자치도 강릉시 옥가로50번길 11-1</p>
+    <p>상호 주식회사 그래안 · 대표이사 최정환 · 사업자등록번호 <span class="todo">000-00-00000</span> · 전화 <span class="todo">033-000-0000</span></p>
+    <p style="margin-top:10px">© 2026 GREAN Co., Ltd. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
