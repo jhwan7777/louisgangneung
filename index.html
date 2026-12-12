@@ -66,7 +66,8 @@
 
   /* location */
   .loc{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
-  .map{background:linear-gradient(135deg,#e6ebef,#d4dce3);border-radius:6px;min-height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--sub);font-size:14px}
+  .map{border-radius:6px;min-height:280px;display:flex;align-items:stretch;flex-direction:column;gap:12px}
+  .map .btn{align-self:flex-start}
   .loc ul{list-style:none}
   .loc li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
   .loc li b{display:inline-block;width:76px;color:var(--navy);font-weight:500}
@@ -148,7 +149,7 @@
     <p class="sub">강원특별자치도 강릉시 옥가로50번길 11-1</p>
     <div class="loc">
       <div class="map">
-        지도 자리 (네이버·구글 지도 삽입)
+        <iframe title="루이스호텔 강릉역점 위치" src="https://www.google.com/maps?q=%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%98%A5%EA%B0%80%EB%A1%9C50%EB%B2%88%EA%B8%B8%2011-1&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;flex:1;min-height:260px;border:0;border-radius:6px"></iframe>
         <a class="btn primary" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%98%A5%EA%B0%80%EB%A1%9C50%EB%B2%88%EA%B8%B8%2011-1">네이버 지도에서 보기</a>
       </div>
       <ul>
@@ -169,6 +170,7 @@
       </div>
       <div>
         <a class="tel" href="tel:033-644-5115">033-644-5115</a>
+        <p style="margin:0 0 14px"><a href="mailto:louis.gangneung@gmail.com" style="color:#c9d2db">louis.gangneung@gmail.com</a></p>
         <div class="btns" style="margin-top:0">
           <a class="btn primary" href="https://nol.yanolja.com/stay/domestic/3009363" target="_blank" rel="noopener">야놀자에서 예약</a>
           <a class="btn primary" href="https://www.yeogi.com/domestic-accommodations/46854" target="_blank" rel="noopener">여기어때에서 예약</a>
@@ -196,7 +198,7 @@
 <footer>
   <div class="wrap">
     <p><b>루이스호텔 강릉역점</b> · 강원특별자치도 강릉시 옥가로50번길 11-1</p>
-    <p>상호 주식회사 그래안 · 대표이사 최정환 · 사업자등록번호 525-87-03754 · 전화 033-644-5115</p>
+    <p>상호 주식회사 그래안 · 대표이사 최정환 · 사업자등록번호 525-87-03754 · 전화 033-644-5115 · 이메일 <a href="mailto:louis.gangneung@gmail.com">louis.gangneung@gmail.com</a></p>
     <p style="margin-top:10px">© 2026 GREAN Co., Ltd. All rights reserved.</p>
   </div>
 </footer>
